@@ -1,0 +1,156 @@
+# The 25 Ontology Node Types (Source: Track A & C Design §11)
+# source_type: iris | derived | reference | mined | manual
+
+nodes:
+  - id: 1
+    label: Hospital
+    key: hospital_id
+    iris_source: CT_Hospital
+    source_type: iris
+
+  - id: 2
+    label: Department
+    key: dept_id
+    iris_source: CT_Loc
+    source_type: iris
+
+  - id: 3
+    label: Procedure
+    key: proc_id
+    iris_source: ORC_Operation
+    source_type: iris
+
+  - id: 4
+    label: ProcedureFamily
+    key: family_id
+    iris_source: ref_proc_family
+    source_type: reference
+
+  - id: 5
+    label: ProcedureStructure
+    key: struct_id
+    iris_source: mined_from_bills
+    source_type: mined
+
+  - id: 6
+    label: Package
+    key: package_id
+    iris_source: ARC_OrdSets
+    extra_sources: [ARC_OrdSetDateItem]
+    source_type: iris
+
+  - id: 7
+    label: PackageVersion
+    key: pv_id
+    iris_source: ARC_OrdSetDate
+    source_type: iris
+
+  - id: 8
+    label: PackagePrice
+    key: pp_id
+    iris_source: ARC_OrdSetPrice
+    source_type: iris
+
+  - id: 9
+    label: ChargeItem
+    key: item_id
+    iris_source: ARC_ItmMast
+    source_type: iris
+
+  - id: 10
+    label: BillSubGroup
+    key: subgroup_id
+    iris_source: ARC_BillSub
+    source_type: iris
+
+  - id: 11
+    label: BillGroup
+    key: group_id
+    iris_source: ARC_BillGrp
+    source_type: iris
+
+  - id: 12
+    label: TariffPrice
+    key: tp_id
+    iris_source: ARC_ItemPriceItaly
+    source_type: iris
+
+  - id: 13
+    label: Tariff
+    key: tariff_id
+    iris_source: ARC_Tariff
+    source_type: iris
+
+  - id: 14
+    label: RoomCategory
+    key: room_id
+    iris_source: PAC_RoomType
+    extra_sources: [PAC_Ward]
+    source_type: iris
+
+  - id: 15
+    label: Implant
+    key: implant_id
+    iris_source: ARC_ItmMast
+    source_type: derived
+
+  - id: 16
+    label: ImplantClass
+    key: class_id
+    iris_source: ref_implant_class
+    source_type: reference
+
+  - id: 17
+    label: CareProvider
+    key: cp_id
+    iris_source: CT_CareProv
+    source_type: iris
+
+  - id: 18
+    label: FeeRule
+    key: fee_id
+    iris_source: ARC_ItemPriceItaly
+    filter_column: ITP_CareProv_DR
+    source_type: derived
+
+  - id: 19
+    label: Payer
+    key: payer_id
+    iris_source: ARC_InsuranceType
+    source_type: iris
+
+  - id: 20
+    label: Plan
+    key: plan_id
+    iris_source: ARC_AuxilInsurType
+    source_type: iris
+
+  - id: 21
+    label: PayerGroup
+    key: pg_id
+    iris_source: ARC_PayorGroup
+    source_type: iris
+
+  - id: 22
+    label: Contract
+    key: contract_id
+    iris_source: ARC_PaymentAgreement
+    source_type: iris
+
+  - id: 23
+    label: DiscountRule
+    key: disc_id
+    iris_source: ARC_PayAgreemDiscount
+    source_type: iris
+
+  - id: 24
+    label: BillingParam
+    key: param_id
+    iris_source: mhb_defaults
+    source_type: manual
+
+  - id: 25
+    label: BusinessRule
+    key: rule_id
+    iris_source: rule_register
+    source_type: manual

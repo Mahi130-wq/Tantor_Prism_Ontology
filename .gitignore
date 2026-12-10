@@ -1,0 +1,9 @@
+
+.env
+.venv/
+__pycache__/
+*.pyc
+artifacts/runs/*
+!artifacts/runs/.gitkeep
+data/local_copy/*
+!data/local_copy/.gitkeep

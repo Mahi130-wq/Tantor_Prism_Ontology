@@ -1,0 +1,41 @@
+# Known Ontology Relationships & Naming Rules (Design §11)
+
+naming_rules:
+  dr_description_pattern: "Des Ref to"
+  parref_suffix: "ParRef"
+  neo4j_label_style: PascalCase
+  neo4j_rel_style: UPPER_SNAKE_CASE
+  neo4j_prop_style: snake_case
+
+relationships:
+  - { from: Hospital, rel: HAS_DEPARTMENT, to: Department }
+  - { from: Department, rel: PERFORMS, to: Procedure }
+  - { from: Procedure, rel: IN_FAMILY, to: ProcedureFamily }
+  - { from: Procedure, rel: COVERED_BY, to: Package }
+  - { from: Procedure, rel: MAY_CONVERT_TO, to: Procedure }
+  - { from: ProcedureFamily, rel: HAS_STRUCTURE, to: ProcedureStructure }
+  - { from: ProcedureStructure, rel: USUALLY_INCLUDES, to: ChargeItem }
+  - { from: Package, rel: HAS_VERSION, to: PackageVersion }
+  - { from: PackageVersion, rel: INCLUDES, to: ChargeItem }
+  - { from: Package, rel: PRICED_AT, to: PackagePrice }
+  - { from: PackagePrice, rel: UNDER_TARIFF, to: Tariff }
+  - { from: Package, rel: FOR_ROOM, to: RoomCategory }
+  - { from: ChargeItem, rel: IN_SUBGROUP, to: BillSubGroup }
+  - { from: BillSubGroup, rel: IN_GROUP, to: BillGroup }
+  - { from: ChargeItem, rel: HAS_PRICE, to: TariffPrice }
+  - { from: TariffPrice, rel: UNDER_TARIFF, to: Tariff }
+  - { from: TariffPrice, rel: FOR_ROOM, to: RoomCategory }
+  - { from: TariffPrice, rel: FOR_PAYER_GROUP, to: PayerGroup }
+  - { from: Implant, rel: IN_CLASS, to: ImplantClass }
+  - { from: Implant, rel: IS_A, to: ChargeItem }
+  - { from: CareProvider, rel: CHARGES, to: FeeRule }
+  - { from: Payer, rel: IN_GROUP, to: PayerGroup }
+  - { from: Payer, rel: HAS_PLAN, to: Plan }
+  - { from: Plan, rel: HAS_AGREEMENT, to: Contract }
+  - { from: Plan, rel: FOR_ROOM, to: RoomCategory }
+  - { from: Contract, rel: USES_TARIFF, to: Tariff }
+  - { from: Contract, rel: HAS_DISCOUNT, to: DiscountRule }
+  - { from: DiscountRule, rel: APPLIES_TO, to: BillGroup }
+  - { from: DiscountRule, rel: APPLIES_TO, to: BillSubGroup }
+  - { from: DiscountRule, rel: APPLIES_TO, to: ChargeItem }
+  - { from: BusinessRule, rel: GOVERNS, to: ANY }
